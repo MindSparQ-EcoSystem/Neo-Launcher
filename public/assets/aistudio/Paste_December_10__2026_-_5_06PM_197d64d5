@@ -1,0 +1,1129 @@
+# **NEO Launcher – AI Edition**
+
+## **Final Product Upgrade: Day/Night + Professional UI + Complete AI Integration**
+
+[Gemini Intelligence Widgets on Android: What They Can Do and Where They Stop - FoneClaw](https://images.openai.com/static-rsc-4/I1F45yg6g_apEvldwfzapGP0UCZ9dJlt8lB8uORWm4mJXAq9hhYfeuZqWYwYhklm7AejGHAMW_ONfKW5XqhFc4Rn1xjKI6QyYyMlSBMqjLen0LyhpszYJG5vw93_V8MUglnfQd0vQ3aornJCLx7cpIOKvkMq0HTAU4Ar_-4Ca28?purpose=inline)
+
+[foneclaw.ai](https://www.foneclaw.ai/gemini-intelligence-widgets.html?utm_source=chatgpt.com)
+
+# **NEO Launcher AI**
+
+**Your Phone. Your Intelligence. Your Experience.**
+
+Day & Night
+
+AI Integrated
+
+Full Android Launcher
+
+Cloud Connected
+
+| Product decision | Final specification                  |
+| ---------------- | ------------------------------------ |
+| Product          | NEO Launcher AI                      |
+| Platform         | Android                              |
+| Minimum version  | Android 8.0 / API 26                 |
+| Launcher         | Full default launcher                |
+| Themes           | Professional Day + Night             |
+| Theme automation | Automatic                            |
+| AI               | Integrated AI assistant              |
+| Smart features   | Context-aware, permission-controlled |
+| Storage          | Local + Cloud                        |
+| Smart Home       | Phase 2                              |
+
+## **1. सबैभन्दा महत्त्वपूर्ण कुरा: Permission Architecture**
+
+तपाईंले भन्नुभएको जस्तै, पहिलो पटक एप खोल्दा आवश्यक permissions माग्ने व्यवस्था बनाउनेछौँ। तर Android को professional र सुरक्षित implementation मा एउटा महत्त्वपूर्ण नियम छ:
+
+**एपले सबै Android permissions एकैपटक जबर्जस्ती लिन सक्दैन।**
+
+कतिपय permission सामान्य runtime permission हुन्, कतिपय विशेष Settings बाट enable गर्नुपर्छ र कतिपय Android ले Launcher Role दिएपछि मात्र उपलब्ध हुन्छन्।
+
+त्यसैले NEO मा एउटा **Smart Permission Center** बनाउनेछौँ।
+
+यसले पहिलो पटक सबै सुविधाको आवश्यक permission सूची देखाउँछ, त्यसपछि प्रयोगकर्तालाई स्पष्ट कारणसहित सम्बन्धित permission enable गराउँछ। अनुमति नदिएको अवस्थामा पनि launcher को आधारभूत सुविधा चलिरहन्छ।
+
+## **2. Day & Night Theme Engine – Automatic Intelligence**
+
+[Neumorphic Mobile Dashboard UI Prompt for Sora 2 | sora2hub](https://images.openai.com/static-rsc-4/ex0URCMzfhERVUDsesZukPj6Kw8mONF4U_xDor3DcUNTveWtL4oQ5lS8DWw1UQnqEApHlymcj4Q7_jlcFZVyEO_kQMaTssUPXZ3Mikv6DIRPxYF-czG0Q17jg5XcBgOGf_ogwM5pbrZYIFFZWK-fsz5SQQ2Ar2ZqvxzQibkWFgY?purpose=inline)
+
+**NEO Day**
+
+Soft Pearl • Clean • Bright
+
+[Orbit Glow Klwp Theme  - Klwp Themes's Ko-fi Shop](https://images.openai.com/static-rsc-4/NfGE5Nm-uQTaxyD_nCekWfcXPmH5WV_o87EWzwR_W996iBIcoqH-r_Cl39hGltkt6ZytO7mGWmTRzaBU_OewCEfgIZwK0jBgJbW7XN77VbGq9D6gTAIsXpQ0xr6T8NYR4fSe6-FmhLVHKJA5_v2RmThxqYAU8tx8Pr_6ZPoy3vY?purpose=inline)
+
+**NEO Night**
+
+Obsidian • Graphite • Violet
+
+### **2.1 Theme switching modes**
+
+| Mode           | Behavior                  |
+| -------------- | ------------------------- |
+| Light          | Always Day                |
+| Dark           | Always Night              |
+| System         | Follow Android            |
+| Automatic      | Scheduled switching       |
+| Sunrise/Sunset | Based on local solar time |
+| Custom         | User-selected times       |
+| Battery Saver  | Optional dark mode        |
+
+### **2.2 Recommended default automation**
+
+- 6:00 AM – Day Mode.
+- 6:00 PM – Night Mode.
+
+यी समय default configuration मात्र हुन्। User ले आफ्नो समय परिवर्तन गर्न सक्नेछ।
+
+### **2.3 Advanced theme intelligence**
+
+AI ले user को routine बाट theme preference सुझाव दिन सक्छ। तर AI ले आफैँ theme बदल्ने होइन; user ले अनुमति दिएको automation अनुसार मात्र परिवर्तन गर्ने।
+
+उदाहरण:
+
+- Evening मा Obsidian Night.
+- Morning मा Soft Light.
+- Reading गर्दा lower visual intensity.
+- Battery Saver हुँदा simplified animation.
+- User preference अनुसार accent color.
+
+### **2.4 Professional design standards**
+
+हामी एउटै design system प्रयोग गर्नेछौँ।
+
+| Design element | Standard                      |
+| -------------- | ----------------------------- |
+| UI components  | Material Design 3             |
+| Icons          | Material Symbols              |
+| Icon style     | Rounded / Consistent          |
+| Typography     | Roboto / approved system font |
+| Shapes         | Consistent rounded corners    |
+| Spacing        | 4 dp base grid                |
+| Buttons        | Standard Material buttons     |
+| Touch targets  | Minimum 48 × 48 dp            |
+| Accessibility  | Content descriptions          |
+| Animations     | Motion guidelines             |
+| Colors         | Semantic design tokens        |
+
+Official design references:
+
+- [Material Design 3](https://m3.material.io/?utm_source=chatgpt.com)
+- [Google Material Symbols](https://fonts.google.com/icons?utm_source=chatgpt.com)
+- [Material Color System](https://m3.material.io/styles/color/overview?utm_source=chatgpt.com)
+
+**महत्त्वपूर्ण design rule:** हरेक बटनलाई चम्किलो बनाउनु हुँदैन। Purple glow, cyan glow र neumorphic shadows सीमित ठाउँमा मात्र प्रयोग गर्ने। यसले UI लाई premium बनाउँछ, तर अनावश्यक glow ले readability र performance बिगार्न सक्छ।
+
+### **2.5 Design token architecture**
+
+```
+data class NeoDesignTokens(
+    val background: Color,
+    val surface: Color,
+    val surfaceElevated: Color,
+    val primary: Color,
+    val secondary: Color,
+    val accent: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val outline: Color,
+    val success: Color,
+    val warning: Color,
+    val error: Color
+)
+```
+
+प्रत्येक component ले यही token system प्रयोग गर्नेछ।
+
+Android 12+ मा wallpaper-derived Dynamic Color optional feature बनाउन सकिन्छ। API 26–30 मा NEO को आफ्नै predefined Day/Night palettes चल्नेछन्।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+2
+
+
+
+# **3. Smart Permission Center – Full Permission Management**
+
+[AI Assistant Mobile App Design with Branding by Quadiz on Dribbble](https://images.openai.com/static-rsc-4/SItxcE7lf5LYa_YCIZWDBrkiMQWA4KgLVbq0ufwiGGt79zGcJHfNQ6oxURqf8tLU4R64vg4y1djhrxYjzwphDufzZls5F-h_TsoPrQHz5rHIG5nsz8rcLcBgtgkmNCCoe4US_huTwDqFWpXIIO55b4N1aM_4apEpLZ4iFM6gPBQ?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27329542-AI-Assistant-Mobile-App-Design-with-Branding?utm_source=chatgpt.com)
+
+### **3.1 First launch experience**
+
+पहिलो पटक NEO खोल्दा यस्तो onboarding flow आउनेछ:
+
+# **Welcome to NEO**
+
+Set up your intelligent Android experience.
+
+**Step 1 – Launcher Setup**
+
+- Set NEO as default Home.
+- Discover installed apps.
+- Configure Home Screen.
+
+**Step 2 – Permissions**
+
+- Review each permission.
+- Understand its purpose.
+- Enable the features you want.
+
+**Step 3 – AI Setup**
+
+- Choose AI provider.
+- Configure privacy.
+- Set AI preferences.
+
+**Step 4 – Personalization**
+
+- Select Day/Night.
+- Choose dashboard.
+- Configure gestures.
+
+### **3.2 Permission matrix**
+
+| Permission / access            | Purpose                      | Required?                      |
+| ------------------------------ | ---------------------------- | ------------------------------ |
+| Home Launcher Role             | Default launcher             | Core setup                     |
+| App visibility                 | Discover applications        | Core                           |
+| Internet                       | Cloud and AI                 | Optional feature               |
+| Notifications                  | Reminders and alerts         | Optional                       |
+| Calendar                       | Calendar dashboard           | Optional                       |
+| Location                       | Weather / sunrise            | Optional                       |
+| Microphone                     | Voice AI                     | Optional                       |
+| Camera                         | Visual AI commands           | Optional                       |
+| Contacts                       | Contact search               | Optional                       |
+| Media access                   | User-selected media          | Optional                       |
+| Notification Listener          | AI notification summaries    | Optional                       |
+| Usage Access                   | App usage insights           | Optional                       |
+| Accessibility Service          | Specific assistive shortcuts | Optional                       |
+| Display Over Other Apps        | Floating AI interface        | Optional                       |
+| Exact Alarms                   | Precise scheduled alerts     | Optional                       |
+| Battery Optimization Exemption | Special background use cases | Not requested by default       |
+| App Widget Binding             | Host widgets                 | System-managed                 |
+| Device Admin                   | Device management            | Not needed for normal launcher |
+
+### **3.3 Permission management rules**
+
+- Permission request only when the feature is introduced.
+- Explain what information is accessed and why.
+- Provide an Enable button.
+- Provide a Not Now option.
+- If denied, show a working alternative.
+- Recheck permissions when returning from Android Settings.
+- Allow the user to disable features later.
+- Never repeatedly prompt after denial.
+- Never silently enable Accessibility, notification reading or overlay access.
+
+**विशेष नियम:** Accessibility permission लाई AI assistant को सामान्य requirement बनाउनु हुँदैन। यो साँच्चै आवश्यक assistive functionality का लागि मात्र राख्ने। त्यस्तै, notification listener ले पढेको निजी सामग्री user को स्पष्ट अनुमति बिना AI cloud मा पठाउन पाइँदैन।
+
+### **3.4 Smart Permission Center screen**
+
+यसमा हरेक permission को status हुनेछ:
+
+-
+
+  Granted
+
+  &#x20;Enabled.
+
+
+-
+
+  Not granted
+
+  &#x20;Waiting.
+
+
+-
+
+  Restricted
+
+  &#x20;Requires Settings.
+
+
+-
+
+  Not required
+
+  &#x20;Feature disabled.
+
+
+
+उदाहरण:
+
+```
+NEO PERMISSION CENTER
+
+Launcher Role           Enabled
+App Discovery           Enabled
+Internet                Enabled
+Notifications           Not granted
+Location                Not granted
+Calendar                Not granted
+Microphone              Not granted
+Usage Access            Not granted
+Accessibility           Disabled
+Overlay                 Disabled
+
+[Manage Permissions]
+```
+
+### **3.5 Android implementation**
+
+Permission system लाई central registry मा राख्ने:
+
+```
+interface NeoPermissionHandler {
+    fun checkStatus(): PermissionStatus
+
+    fun requestAccess()
+
+    fun openSystemSettings()
+}
+
+enum class PermissionStatus {
+    GRANTED,
+    DENIED,
+    RESTRICTED,
+    NOT_REQUIRED
+}
+```
+
+प्रत्येक permission को छुट्टै implementation र API-level compatibility check हुनेछ।
+
+# **4. Complete AI Integration – NEO Intelligence Engine**
+
+Core Product Feature
+
+[Mobile App - AI-Powered Productivity Tools by Arounda Product for Arounda on Dribbble](https://images.openai.com/static-rsc-4/FratTrQ3Fc1cwjZwycctkD96zAs8eH02bZxU1Ez5OOmfKV2rN-7znj1RByw4QiMIwydnjrZs-9FqM9xlr-qAIH3V6mFR2hkM00OmLRztTz_-My66Q9uv2Re9ewoyaidVVsgQFSbBfM2gcFywXOTE04o72k2bnI0Xk61ELKtlvR0?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/25881642-Mobile-App-AI-Powered-Productivity-Tools?utm_source=chatgpt.com)
+
+NEO को सबैभन्दा महत्त्वपूर्ण विशेषता AI हुनेछ।
+
+सामान्य chatbot मात्र होइन। AI ले user को अनुमति र उपलब्ध Android APIs को सीमाभित्र रहेर launcher का features सँग काम गर्नेछ।
+
+## **4.1 NEO AI architecture**
+
+**NEO AI Assistant**
+
+Chat • Voice • Commands • Context
+
+**AI Orchestrator**
+
+Intent • Planning • Tool selection • Safety
+
+**On-device AI**
+
+Supported device model
+
+**Cloud AI**
+
+Advanced reasoning
+
+**Voice Engine**
+
+Speech to text / TTS
+
+**Memory Engine**
+
+User-approved preferences
+
+**Automation**
+
+Rules and actions
+
+**Context Engine**
+
+Time, screen, selected data
+
+**Permission-Gated Tool Execution**
+
+Android system APIs • User confirmation • Audit log
+
+## **4.2 AI feature modules**
+
+| Module             | AI functionality                        |
+| ------------------ | --------------------------------------- |
+| AI Chat            | Natural language conversations          |
+| AI Voice           | Voice commands                          |
+| AI Search          | Search apps and permitted content       |
+| AI Actions         | Execute approved launcher actions       |
+| AI Planner         | Daily planning and reminders            |
+| AI Memory          | User-approved preferences               |
+| AI Summary         | Summarize selected information          |
+| AI Automation      | Create automation rules                 |
+| AI Recommendations | Context-based suggestions               |
+| AI Learning        | Adapt to explicit user feedback         |
+| AI Vision          | Analyze user-selected images            |
+| AI Settings        | Understand and change launcher settings |
+
+## **4.3 AI voice command examples**
+
+User ले बोल्न सक्छ:
+
+- "Open YouTube."
+- "Turn on dark mode."
+- "Show my calendar."
+- "Set a reminder for 7 PM."
+- "Find my productivity apps."
+- "Increase brightness."
+- "How much water should I drink according to my target?"
+- "Summarize these selected notifications."
+- "Organize these apps into folders."
+
+AI ले intent पहिचान गर्नेछ, आवश्यक permission check गर्नेछ र action execute गर्न सकिने/नसकिने निर्धारण गर्नेछ।
+
+उदाहरण:
+
+```
+User:
+"Turn on night mode."
+
+AI:
+Intent detected: CHANGE_THEME
+
+Permission:
+No additional permission required.
+
+Action:
+Set theme = OBSIDIAN_DARK
+
+Result:
+Night mode activated.
+```
+
+तर:
+
+```
+User:
+"Read my notifications."
+
+AI:
+Notification access is not enabled.
+
+Action:
+Open notification access settings.
+
+Result:
+Waiting for user permission.
+```
+
+## **4.4 AI Tool Calling System**
+
+AI लाई सीधै Android system मा unrestricted access दिने होइन।
+
+Typed tools को registry बनाउने:
+
+```
+interface NeoAiTool {
+    val name: String
+
+    suspend fun execute(
+        input: NeoToolInput
+    ): NeoToolResult
+}
+```
+
+प्रस्तावित tools:
+
+```
+open_app
+search_apps
+create_folder
+move_home_item
+change_theme
+set_wallpaper
+create_reminder
+read_selected_calendar
+summarize_selected_text
+search_launcher_settings
+get_weather
+create_automation
+```
+
+प्रत्येक tool मा:
+
+1. Input validation.
+2. Permission check.
+3. User authorization.
+4. Execution.
+5. Result verification.
+6. Audit logging.
+
+AI ले आफूले गर्न नसकेको action सफल भएको दाबी गर्न पाउँदैन।
+
+## **4.5 AI action safety levels**
+
+| Action                   | Policy                         |
+| ------------------------ | ------------------------------ |
+| Open app                 | Direct                         |
+| Search apps              | Direct                         |
+| Change theme             | Direct if enabled              |
+| Create reminder          | Confirmation/configuration     |
+| Move icons               | Preview and confirm            |
+| Read notifications       | Explicit access + user request |
+| Send message             | Final confirmation             |
+| Delete data              | Strong confirmation            |
+| Purchase                 | Explicit confirmation          |
+| Change security settings | User-controlled system flow    |
+
+## **4.6 AI provider architecture**
+
+हामी एउटै AI provider मा निर्भर हुने छैनौँ।
+
+| Provider                | Role                                          |
+| ----------------------- | --------------------------------------------- |
+| On-device Gemini Nano   | Supported Android devices मा private local AI |
+| Gemini API              | Cloud-based advanced reasoning                |
+| OpenAI API              | Alternative advanced AI provider              |
+| Local lightweight model | Supported devices मा optional local fallback  |
+
+AI provider लाई interface पछाडि राख्ने:
+
+```
+interface NeoAiProvider {
+    suspend fun generate(
+        request: NeoAiRequest
+    ): NeoAiResponse
+}
+```
+
+यसले भविष्यमा provider परिवर्तन गर्दा launcher को मुख्य source code पुनः लेख्नुपर्ने अवस्था आउँदैन।
+
+**Android 8+ सम्बन्धी महत्त्वपूर्ण सीमा:** Gemini Nano प्रत्येक Android 8+ फोनमा उपलब्ध हुँदैन। यसको उपलब्धता device hardware, Android version र AICore support मा निर्भर हुन्छ। त्यसैले API 26 बाट चल्ने NEO ले AI feature को provider fallback अनिवार्य रूपमा implement गर्नुपर्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.google.com\&sz=32)
+
+Google for Developers+2
+
+
+
+# **5. AI Smart Dashboard – Context-Aware Home Screen**
+
+NEO को Home Screen static रहने छैन। User ले customize गर्न पाउने intelligent dashboard हुनेछ।
+
+[AI Agent Mobile App - Home & Calendar by AmazingUI by AmazingUI on Dribbble](https://images.openai.com/static-rsc-4/2-7-33bC7hCzEbBGNq7B-4AtvWL4D_6J2uA26iKcPIgTcrpoyFTKzKtZKNzpzjxmz4OXFxbFI-2OZSmLqV0ZjqeTiEhqgOeB-Vzf41h2nBgrseqJLlTsW7vEMVbJmTg1bUekhJbQMFrlAsIg0V5mH80UTz4JWodII_QCed7KqaU?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26763651-AI-Agent-Mobile-App-Home-Calendar-by-AmazingUI?utm_source=chatgpt.com)
+
+### **5.1 Smart dashboard cards**
+
+| Card          | Function                       |
+| ------------- | ------------------------------ |
+| Smart Clock   | Time, date, greeting           |
+| Weather AI    | Weather and forecast           |
+| AI Briefing   | User-approved daily summary    |
+| Calendar      | Upcoming events                |
+| Countdown     | Important dates                |
+| Water Tracker | Daily intake                   |
+| Music         | Media control                  |
+| Quick Actions | Frequently used tools          |
+| Smart Search  | Apps and permitted content     |
+| AI Assistant  | Voice and chat                 |
+| Productivity  | Tasks and habits               |
+| Battery       | Battery status and suggestions |
+
+### **5.2 Intelligent suggestions**
+
+उदाहरण:
+
+**Morning**
+
+- Today's calendar.
+- Weather.
+- Daily goals.
+- Important reminders.
+
+**Afternoon**
+
+- Pending tasks.
+- Productivity shortcuts.
+- Countdown updates.
+
+**Evening**
+
+- Daily summary.
+- Tomorrow's schedule.
+- Night theme.
+- Relaxation shortcuts.
+
+यी सुझावहरू local rules बाट पनि निकाल्न सकिनेछन्। हरेक सुझावका लागि cloud AI request आवश्यक हुँदैन।
+
+### **5.3 Smart widgets**
+
+Widgets लाई तीन भागमा विभाजन गर्ने:
+
+1. System widgets – Battery, time, network.
+2. NEO widgets – AI, weather, countdown, water.
+3. External widgets – Other installed applications.
+
+# **6. NEO AI Memory & Personalization**
+
+AI ले हरेक पटक user को preferences पुनः सोध्नुपर्ने अवस्था हटाउन personal preference memory राख्नेछ।
+
+तर यसलाई अनियन्त्रित surveillance वा अनावश्यक data collection बनाउनु हुँदैन।
+
+### **Memory categories**
+
+- Preferred theme.
+- Preferred AI language.
+- Favorite apps.
+- Dashboard layout.
+- Frequently used shortcuts.
+- User-created routines.
+- AI interaction preferences.
+
+### **Example**
+
+User:
+
+"मलाई Night Mode मन पर्छ।"
+
+AI:
+
+"Would you like to use Night Mode by default?"
+
+User approves.
+
+NEO saves:
+
+```
+{
+  "preference": "theme",
+  "value": "OBSIDIAN_DARK",
+  "source": "user_confirmed"
+}
+```
+
+### **Memory controls**
+
+- View saved preferences.
+- Edit memory.
+- Delete individual memory.
+- Clear AI conversation history.
+- Disable personalization.
+- Disable cloud AI.
+- Export personal data.
+
+**Privacy rule:** Notification contents, contacts, microphone recordings र app activity लाई AI memory मा स्वतः राख्ने छैनौँ।
+
+# **7. AI Automation Engine**
+
+यो NEO को advanced feature हुनेछ।
+
+उदाहरणका लागि:
+
+| Trigger                    | Action                 |
+| -------------------------- | ---------------------- |
+| 6 AM                       | Switch to Day theme    |
+| 6 PM                       | Switch to Night theme  |
+| Battery below 20%          | Suggest power saving   |
+| Calendar event approaching | Show reminder          |
+| User-selected app opened   | Show approved shortcut |
+| User-defined schedule      | Launch selected app    |
+| Internet unavailable       | Use offline features   |
+
+### **Automation architecture**
+
+```
+Trigger Engine
+      |
+      v
+Condition Evaluator
+      |
+      v
+Permission Checker
+      |
+      v
+User Authorization
+      |
+      v
+Action Executor
+      |
+      v
+Execution Result
+      |
+      v
+Audit Log
+```
+
+Automation rules को database मा राख्ने:
+
+```
+automation_rules
+----------------
+id
+user_id
+name
+trigger_type
+trigger_config
+conditions
+action_type
+action_config
+enabled
+requires_confirmation
+created_at
+updated_at
+```
+
+WorkManager लाई delayed वा deferrable tasks का लागि प्रयोग गर्ने। Exact-time tasks का लागि Android alarm restrictions र user permission requirements जाँच गर्ने।
+
+# **8. AI Backend & API Contracts**
+
+AI लाई Launcher Core बाट पूर्ण रूपमा अलग राख्ने।
+
+### **Architecture**
+
+```
+NEO Android App
+      |
+      v
+AI Repository
+      |
+      v
+AI Orchestrator
+      |
+      +---- Local AI
+      |
+      +---- Gemini
+      |
+      +---- OpenAI
+      |
+      +---- Rule Engine
+      |
+      v
+Tool Execution Layer
+      |
+      v
+Android System
+```
+
+### **Proposed AI API**
+
+| Endpoint                 | Purpose                    |
+| ------------------------ | -------------------------- |
+| `POST /ai/chat`          | AI conversation            |
+| `POST /ai/command`       | Command interpretation     |
+| `POST /ai/plan`          | Create daily plan          |
+| `POST /ai/summarize`     | Summarize selected content |
+| `POST /ai/memory`        | Save approved preference   |
+| `GET /ai/memory`         | Retrieve approved memory   |
+| `DELETE /ai/memory/{id}` | Delete memory              |
+| `POST /ai/automation`    | Create automation          |
+| `GET /ai/providers`      | Provider availability      |
+
+### **Example command request**
+
+```
+{
+  "request_id": "uuid",
+  "message": "Switch to dark mode",
+  "locale": "en",
+  "context": {
+    "current_screen": "home",
+    "theme": "SOFT_LIGHT"
+  },
+  "allowed_tools": [
+    "change_theme"
+  ]
+}
+```
+
+### **Example AI response**
+
+```
+{
+  "intent": "CHANGE_THEME",
+  "tool": "change_theme",
+  "arguments": {
+    "theme": "OBSIDIAN_DARK"
+  },
+  "requires_confirmation": false,
+  "explanation": "Switching to Night Mode."
+}
+```
+
+यो proposed contract हो। Actual API implementationमा schema validation, authentication, rate limits र tool allowlisting आवश्यक हुन्छ।
+
+## **8.1 AI cost management**
+
+Cloud AI प्रयोग गर्दा खर्च नियन्त्रण गर्न निम्न architecture राख्ने:
+
+- Simple commands → Local rule engine.
+- App search → Local search.
+- Theme change → Local action.
+- Reminders → Local scheduling.
+- Short summaries → Supported on-device AI.
+- Complex reasoning → Cloud AI.
+- Large conversations → Context management.
+- Repeated requests → Safe caching where appropriate.
+
+AI settings मा user ले provider, model, daily usage limits र cloud data-sharing controls परिवर्तन गर्न पाउनेछ।
+
+## **8.2 AI security**
+
+- API keys APK भित्र hardcode नगर्ने।
+- Cloud provider credentials server-side राख्ने।
+- Rate limiting.
+- User-level quotas.
+- Tool allowlisting.
+- Prompt injection protection.
+- Sensitive data filtering.
+- Confirmation before destructive actions.
+- AI execution audit log.
+- User data deletion workflow.
+
+# **9. New Database Modules**
+
+पहिलेको Room + Supabase schema मा निम्न tables थप्ने।
+
+| Table             | Purpose                      |
+| ----------------- | ---------------------------- |
+| ai_conversations  | Conversation metadata        |
+| ai_messages       | Chat messages                |
+| ai_preferences    | AI settings                  |
+| ai_memory         | Approved memories            |
+| ai_providers      | Provider configuration       |
+| ai_usage          | Token and cost tracking      |
+| ai_tool_logs      | Tool execution records       |
+| automation_rules  | Automation definitions       |
+| automation_runs   | Execution history            |
+| permission_states | Permission status cache      |
+| theme_schedules   | Day/Night schedules          |
+| user_consent      | Data-sharing consent records |
+
+### **Important AI usage fields**
+
+```
+id
+user_id
+provider
+model
+input_tokens
+output_tokens
+estimated_cost
+request_status
+created_at
+```
+
+AI memory र chat history अलग राख्ने। Chat history delete गर्दा saved preferences अनिवार्य रूपमा delete हुनुपर्ने छैन; दुवैका controls छुट्टाछुट्टै हुनेछन्।
+
+### **Cloud privacy design**
+
+- RLS on all user-owned tables.
+- Encryption in transit.
+- Sensitive local credentials stored using Android Keystore-backed storage.
+- No service-role key inside the app.
+- AI usage quotas.
+- Data retention controls.
+- Explicit consent for cloud AI processing.
+
+# **10. Professional UI Component Library**
+
+NEO का सबै screens एउटै component library बाट बन्नेछन्।
+
+## **NEO Design System Preview**
+
+Component examples – visual design direction
+
+**NEO Dashboard**
+
+Online
+
+# **24°**
+
+Weather
+
+# **AI**
+
+Assistant
+
+**Ask NEO**
+
+How can I help you today?
+
+Ask anything...
+
+Home
+
+Apps
+
+AI
+
+Settings
+
+Illustrative component direction, not a completed Android build.
+
+### **Required reusable components**
+
+- NeoButton.
+- NeoIconButton.
+- NeoFloatingActionButton.
+- NeoCard.
+- NeoSwitch.
+- NeoSlider.
+- NeoSearchBar.
+- NeoBottomNavigation.
+- NeoTopBar.
+- NeoDialog.
+- NeoBottomSheet.
+- NeoPermissionCard.
+- NeoAIChatBubble.
+- NeoVoiceButton.
+- NeoWeatherCard.
+- NeoCountdownCard.
+- NeoWidgetContainer.
+- NeoLoadingState.
+- NeoEmptyState.
+- NeoErrorState.
+
+### **Iconography standards**
+
+Material Symbols Rounded लाई प्राथमिकता दिने।
+
+हरेक icon को:
+
+- Consistent size.
+- Consistent stroke/weight.
+- Theme-aware color.
+- Accessibility description.
+- Proper active/inactive state.
+
+आफ्नै icon बनाउँदा पनि एउटै grid, proportions र visual weight कायम राख्ने।
+
+# **11. Updated Source Code Architecture**
+
+अब AI, themes र permissions थपिएपछि repository यसरी विस्तार हुनेछ।
+
+```
+neo-launcher/
+│
+├── app/
+│
+├── launcher-core/
+│   ├── home/
+│   ├── drawer/
+│   ├── apps/
+│   ├── gestures/
+│   └── folders/
+│
+├── dashboard/
+│   ├── clock/
+│   ├── weather/
+│   ├── calendar/
+│   ├── productivity/
+│   └── smart-cards/
+│
+├── design-system/
+│   ├── components/
+│   ├── icons/
+│   ├── typography/
+│   ├── tokens/
+│   └── motion/
+│
+├── theme-engine/
+│   ├── day/
+│   ├── night/
+│   ├── automatic/
+│   ├── schedules/
+│   └── personalization/
+│
+├── permission-center/
+│   ├── registry/
+│   ├── runtime/
+│   ├── special-access/
+│   └── consent/
+│
+├── ai-engine/
+│   ├── assistant/
+│   ├── orchestrator/
+│   ├── providers/
+│   ├── local-ai/
+│   ├── voice/
+│   ├── memory/
+│   ├── tool-calling/
+│   ├── safety/
+│   └── usage-control/
+│
+├── automation-engine/
+│   ├── triggers/
+│   ├── conditions/
+│   └── actions/
+│
+├── cloud/
+│   ├── authentication/
+│   ├── synchronization/
+│   ├── backup/
+│   └── api/
+│
+├── widgets/
+│
+├── system-integration/
+│
+├── data/
+│
+├── backend/
+│   ├── migrations/
+│   ├── functions/
+│   ├── policies/
+│   └── ai-gateway/
+│
+└── tests/
+```
+
+# **12. Updated Development Roadmap**
+
+अब development लाई १० चरणमा अगाडि बढाउनेछौँ।
+
+| Phase | Development                           | Priority |
+| ----- | ------------------------------------- | -------- |
+| 1     | Launcher foundation and app discovery | Critical |
+| 2     | Professional design system            | Critical |
+| 3     | Day/Night theme engine                | Critical |
+| 4     | Smart Permission Center               | Critical |
+| 5     | Dashboard and widgets                 | High     |
+| 6     | Cloud authentication and sync         | High     |
+| 7     | AI assistant and tool calling         | High     |
+| 8     | Voice, AI memory and automation       | High     |
+| 9     | Security, optimization and QA         | Critical |
+| 10    | Production release                    | Critical |
+
+Smart Home चाहिँ Phase 2 नै रहनेछ।
+
+## **12.1 Production acceptance criteria – updated**
+
+NEO Launcher AI लाई production-ready भन्नुअघि:
+
+- Android 8+ compatibility.
+- Default launcher functionality.
+- Complete app discovery.
+- Professional Day/Night themes.
+- Automatic theme switching.
+- Professional standardized icons.
+- Full home customization.
+- Third-party widgets.
+- Smart Permission Center.
+- Permission denial handling.
+- AI chat.
+- AI voice interface.
+- AI app search.
+- AI tool execution.
+- AI provider fallback.
+- AI memory controls.
+- AI automation.
+- Cloud sync.
+- Offline functionality.
+- Usage and AI cost controls.
+- Security audit.
+- Accessibility testing.
+- Battery and memory optimization.
+- Signed production APK/AAB.
+
+# **13. विशेष Engineering Requirements**
+
+यी पाँचवटा विषयमा compromise नगर्ने:
+
+**1. Performance**
+
+Launcher Android boot वा Home gesture पछि छिटो खुल्नुपर्छ। AI service ले Home Screen rendering रोक्नु हुँदैन। Background AI स्वतः चलाएर CPU/RAM खपत बढाउनु हुँदैन।
+
+**2. Privacy**
+
+User ले नचाहेको data AI मा पठाउनु हुँदैन। Cloud AI request अघि आवश्यक disclosure र consent हुनुपर्छ।
+
+**3. AI reliability**
+
+AI ले गलत command चलाउन नपाओस्। सबै tool calls validated र permission-gated हुनुपर्छ।
+
+**4. Android compatibility**
+
+Android 8 देखि नयाँ Android सम्म एउटै feature सबै फोनमा समान रूपमा उपलब्ध नहुन सक्छ। Feature detection र graceful fallback अनिवार्य छ।
+
+**5. Maintainability**
+
+AI provider, icon library, theme, database वा cloud provider परिवर्तन गर्दा Launcher Core पुनः निर्माण गर्नुपर्ने अवस्था नआओस्।
+
+# **14. Final Product Vision**
+
+[Agentic OS Home Screen design by Gleb Kuznetsov ✈  on Dribbble](https://images.openai.com/static-rsc-4/jnFkdAXnKfH5muGvROKztpf4YtjpUQMJM29XtePEf2q0z_BpmC3p1jdw1O5qYXZjFIBCQ8ZmVsggVlhkQsxIw9h7SXVWPj4MJwkpf3semh-PFDgp8CcmSBFNg-3UrnrXd7jTGIL2Qllzhj2dxxumh7a2QHv18k3HOhBPKSc1XYI?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/27462262-Agentic-OS-Home-Screen-design?utm_source=chatgpt.com)
+
+# **NEO Launcher AI**
+
+**One Launcher. One Intelligence. Complete Personalization.**
+
+**Full Launcher**
+
+Complete Android Home experience.
+
+**Day & Night**
+
+Automatic professional themes.
+
+**AI Intelligence**
+
+Chat, voice, tools and automation.
+
+**Privacy Center**
+
+Transparent permission control.
+
+**Cloud Sync**
+
+Multi-device personalization.
+
+**Smart Automation**
+
+Personalized intelligent routines.
+
+**Release 1:** Complete AI Launcher + Dashboard + Cloud.
+
+**Release 2:** Smart Home and connected devices.
+
+## **मेरो अन्तिम सिफारिस**
+
+NEO लाई केवल Gemini API जोडेर AI Launcher बनाउने होइन। यसको आफ्नै **NEO Intelligence Engine** बनाउनुपर्छ।
+
+त्यसको तीन तह हुन्छन्:
+
+1. **Local Intelligence:** App search, theme, reminders, settings, basic automation.
+2. **On-device AI:** Supported devices मा private AI processing.
+3. **Cloud Intelligence:** Complex reasoning, conversational AI र advanced tasks.
+
+यसरी Android 8 भएको पुरानो फोनमा पनि आधारभूत NEO AI features चल्छन्, र supported नयाँ फोनमा advanced on-device AI पनि उपलब्ध हुन्छ।
+
+AI को provider परिवर्तन भए पनि NEO को core functionality नबिग्रनेछ।
+
+**यो नै अब NEO Launcher AI को updated engineering direction र implementation standard हुनुपर्छ।**
+
+### **Official engineering references**
+
+1. [Android Jetpack Compose](https://developer.android.com/develop/ui/compose?utm_source=chatgpt.com)
+
+2. [Material Design 3](https://m3.material.io/?utm_source=chatgpt.com)
+
+3. [Android Permissions](https://developer.android.com/guide/topics/permissions/overview?utm_source=chatgpt.com)
+
+4. [Google ML Kit GenAI](https://developers.google.com/ml-kit/genai?utm_source=chatgpt.com)&#x20;
+
+   [image](https://www.google.com/s2/favicons?domain=https://developers.google.com\&sz=32)
+
+   Google for Developers+1
+
+5. [Gemini Nano](https://developer.android.com/ai/gemini-nano?utm_source=chatgpt.com)&#x20;
+
+   [image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+   Android Developers
+
+6. [Supabase Documentation](https://supabase.com/docs?utm_source=chatgpt.com)
+
+7. [Google Play Package Visibility Policy](https://support.google.com/googleplay/android-developer/answer/10158779?utm_source=chatgpt.com)&#x20;
+
+   [image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+   Play Console Help+1

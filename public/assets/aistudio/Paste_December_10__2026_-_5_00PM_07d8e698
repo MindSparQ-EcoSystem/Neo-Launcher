@@ -1,0 +1,1540 @@
+# **NEO Launcher — Final Engineering Implementation Specification**
+
+Configuration finalized
+
+Native Android
+
+Full Launcher
+
+# **NEO Launcher**
+
+Premium Android Launcher • Personal Dashboard • Productivity • Smart Home
+
+[Orbit Glow Klwp Theme  - Klwp Themes's Ko-fi Shop](https://images.openai.com/static-rsc-4/NfGE5Nm-uQTaxyD_nCekWfcXPmH5WV_o87EWzwR_W996iBIcoqH-r_Cl39hGltkt6ZytO7mGWmTRzaBU_OewCEfgIZwK0jBgJbW7XN77VbGq9D6gTAIsXpQ0xr6T8NYR4fSe6-FmhLVHKJA5_v2RmThxqYAU8tx8Pr_6ZPoy3vY?purpose=inline)
+
+[ko-fi.com](https://ko-fi.com/s/80699d4fe0?utm_source=chatgpt.com)
+
+| Configuration   | Final decision                  |
+| --------------- | ------------------------------- |
+| Product name    | **NEO Launcher**                |
+| Initial scope   | Complete implementation         |
+| Smart Home      | Phase 2                         |
+| Launcher        | Full Android launcher           |
+| Storage         | Cloud + Local                   |
+| Minimum Android | Android 8.0 (API 26)            |
+| Dark theme      | Obsidian Dark                   |
+| Light theme     | Soft Light                      |
+| Architecture    | Native Kotlin + Jetpack Compose |
+
+## **1. Product definition**
+
+NEO Launcher अब केवल dashboard application रहने छैन। यसलाई Android को Default Home Launcher बन्न सक्ने पूर्ण application बनाउनेछौँ।
+
+यसका पाँचवटा मुख्य subsystems हुनेछन्:
+
+1. **Launcher Engine:** Home screen, app drawer, app search, icons, folders, gestures.
+2. **Dashboard Engine:** Clock, weather, countdown, water, music, productivity.
+3. **Theme Engine:** Obsidian Dark र Soft Light.
+4. **Cloud & Personalization Engine:** Account, sync, settings, backup and restore.
+5. **Smart Home Engine:** Lights, AC, devices, scenes and security — Phase 2.
+
+### **महत्त्वपूर्ण architectural decision**
+
+Launcher र Dashboard एउटै एपभित्र हुनेछन्, तर छुट्टाछुट्टै modules हुनेछन्।
+
+यसले launcher को core functionality बिग्रिए पनि dashboard वा cloud sync ले launcher लाई crash गराउने जोखिम घटाउँछ।
+
+**Android compatibility:** API 26 लाई आधार मान्नेछौँ। तर आधुनिक Android मा launcher role, notification, background execution र package visibility सम्बन्धी फरक नियमहरूलाई version-aware implementation गर्नुपर्छ।
+
+# **2. Technical architecture – final decisions**
+
+## **2.1 Recommended development strategy**
+
+Full launcher developmentमा दुईवटा विकल्प हुन्छन्:
+
+| Approach                  | Evaluation                                        |
+| ------------------------- | ------------------------------------------------- |
+| Build from zero           | पूर्ण स्वतन्त्रता, तर धेरै system-level काम       |
+| Fork an existing launcher | Existing launcher foundation, कम प्रारम्भिक जोखिम |
+
+**मेरो recommendation: Lawnchair codebase को technical audit गरेर fork-based development सुरु गर्ने।**
+
+यसबाट app discovery, launcher infrastructure र system integration को existing implementation अध्ययन गर्न सकिन्छ। तर NEO को UI, design system, cloud layer र dashboard आफ्नै architecture मा राख्ने।
+
+Fork गर्नु अघि upstream license, dependencies, current maintenance, code ownership र Play Store compatibility audit अनिवार्य हुनेछ।
+
+## **2.2 Technology decisions**
+
+| Layer                | Technology                            |
+| -------------------- | ------------------------------------- |
+| Main language        | Kotlin                                |
+| UI                   | Jetpack Compose                       |
+| Launcher integration | Android Launcher APIs                 |
+| App discovery        | LauncherApps                          |
+| App icons            | PackageManager / LauncherApps         |
+| Database             | Room + SQLite                         |
+| Preferences          | DataStore                             |
+| Cloud backend        | Supabase                              |
+| Authentication       | Supabase Auth                         |
+| Cloud database       | PostgreSQL                            |
+| API                  | REST + Supabase Realtime where useful |
+| Background tasks     | WorkManager                           |
+| Android widgets      | Glance / AppWidget                    |
+| Dependency injection | Hilt                                  |
+| Testing              | JUnit + Compose UI tests              |
+| Version control      | Git + GitHub                          |
+
+Compose API 21+ मा उपलब्ध छ, त्यसैले API 26 को minimum requirement सँग मिल्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+## **2.3 Development environment**
+
+Development environment लाई हल्का राख्ने:
+
+- Ubuntu 26.10.
+- Existing Java 21.
+- Existing Android SDK.
+- VS Code + Kotlin/Gradle tooling.
+- Physical Android phone for testing.
+- Command-line Gradle builds.
+- Git-based development.
+
+कमजोर CPU र 10 GB RAM भएको development laptop मा Android Emulator, multiple IDE र भारी background agents एकैपटक चलाउनु हुँदैन। वास्तविक Android फोनमा ADB बाट परीक्षण गर्नु उपयुक्त हुन्छ।&#x20;
+
+# **3. Module-by-module engineering specification**
+
+NEO Launcher लाई १४ वटा engineering modules मा विभाजन गर्नेछौँ।
+
+## **Module dependency map**
+
+**Application Core**
+
+Lifecycle • DI • Navigation • Configuration
+
+**Launcher Core**
+
+Home, apps, gestures
+
+**Dashboard**
+
+Cards and widgets
+
+**Design System**
+
+Dark/light themes
+
+**App Drawer**
+
+Search and folders
+
+**Productivity**
+
+Time, water, events
+
+**Cloud Sync**
+
+Account and backup
+
+**System Bridge**
+
+Android APIs
+
+**Widget Host**
+
+Android widgets
+
+**Personalization**
+
+Layout and icons
+
+**Notifications**
+
+Alerts and badges
+
+**Integrations**
+
+Weather and media
+
+**Smart Home**
+
+Phase 2 devices
+
+**Shared Data Layer**
+
+Room • DataStore • Repository • Supabase
+
+## **Module 01 – Launcher Core**
+
+Release 1 – Critical
+
+यो NEO को सबैभन्दा महत्त्वपूर्ण module हो।
+
+### **Required functionality**
+
+- Default Home launcher registration.
+- Home screen rendering.
+- App launch.
+- Home button handling.
+- Back navigation.
+- Wallpaper display.
+- Home screen grid.
+- Dock management.
+- App icon positioning.
+- Page management.
+- Screen rotation handling.
+- Launcher restore after process death.
+
+### **Android implementation**
+
+Main launcher Activity मा:
+
+- `ACTION_MAIN`
+- `CATEGORY_HOME`
+- `CATEGORY_DEFAULT`
+
+intent filter राख्ने।
+
+उदाहरण:
+
+```
+<activity
+    android:name=".launcher.HomeActivity"
+    android:exported="true">
+
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.HOME" />
+        <category android:name="android.intent.category.DEFAULT" />
+    </intent-filter>
+
+</activity>
+```
+
+Default launcher selection:
+
+- Android 10+: RoleManager मार्फत `ROLE_HOME` request.
+- Older supported versions: system home-app selection flow.
+- User cancellation भए पुरानै launcher चलिरहने।
+
+Android को `CATEGORY_HOME` ले Home activity पहिचान गर्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+### **Acceptance criteria**
+
+- NEO लाई Default Home बनाउन सकियोस्।
+- Home gesture/button ले NEO खोलोस्।
+- App खोल्दा launcher को state हराउनु हुँदैन।
+- Restart पछि layout कायम रहोस्।
+- User ले system settings बाट पुरानो launcher पुनः चयन गर्न सकोस्।
+
+## **Module 02 – App Discovery Engine**
+
+Release 1 – Critical
+
+यसले फोनमा उपलब्ध launchable applications पत्ता लगाउनेछ।
+
+### **Features**
+
+- Installed app listing.
+- App icons.
+- App labels.
+- Search.
+- Alphabetical sorting.
+- Recently used apps (usage access आवश्यक भए optional).
+- Favorites.
+- Hidden apps.
+- App categories.
+- Work-profile apps where supported.
+
+### **Implementation logic**
+
+```
+LauncherApps
+     |
+     v
+Discover launcher activities
+     |
+     v
+Read labels and icons
+     |
+     v
+Build AppInfo models
+     |
+     v
+Cache metadata
+     |
+     v
+Display App Drawer
+```
+
+मुख्य API:
+
+- `LauncherApps`
+- `LauncherActivityInfo`
+- `PackageManager`
+- `LauncherApps.Callback`
+
+Android 11/API 30 पछि package visibility filtering लागू हुन्छ। त्यसैले आवश्यक app visibility लाई सही तरिकाले declare गर्नुपर्छ। `QUERY_ALL_PACKAGES` अनावश्यक रूपमा प्रयोग नगर्ने; Google Play मा यसको प्रयोग policy review को विषय हुन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+### **Acceptance criteria**
+
+- Installed launchable apps देखिनुपर्छ।
+- App install/uninstall भएपछि सूची अपडेट हुनुपर्छ।
+- Search तुरुन्तै परिणाम दिनुपर्छ।
+- Missing icon भए fallback icon देखाउनुपर्छ।
+- App launch failure हुँदा graceful error आउनुपर्छ।
+
+## **Module 03 – Home Screen Engine**
+
+### **Features**
+
+- Multi-page home screen.
+- Grid configuration.
+- Dock.
+- Drag and drop.
+- App shortcuts.
+- Folder creation.
+- Folder rename.
+- Folder deletion.
+- Widget placement.
+- Wallpaper selection.
+- Grid spacing.
+- Icon size.
+
+### **Default layout**
+
+[Top 3 Minimal Launcher You Should Try](https://images.openai.com/static-rsc-4/DpTd7XdpWtwPmj7IshX-eGJ2l2FYP1M2rmKCeVGtBjYgDSy3jIAX4K56Um1_5upI1nce9k5CFGoH9xhFj_M3Vy1GGcHJQm7UmIGMd4Gh6I0krgbMir7I5P9lqSyEjV2p8Orvkf1oDKTvRFfze2JJU2fcsGWz--EA1UWxLEk2sHk?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/top-3-minimal-launcher-you-should-try-mansi-singhania-enkqc?utm_source=chatgpt.com)
+
+Suggested configuration:
+
+| Setting        | Default |
+| -------------- | ------- |
+| Grid columns   | 5       |
+| Grid rows      | 6       |
+| Dock icons     | 5       |
+| Icon size      | 52 dp   |
+| Page indicator | Enabled |
+| Folder style   | Rounded |
+| Labels         | Enabled |
+
+यी defaults मात्र हुन्; user ले परिवर्तन गर्न पाउनेछ।
+
+### **Drag-and-drop logic**
+
+1. Long press icon.
+2. Enter edit mode.
+3. Start drag.
+4. Calculate target grid position.
+5. Validate target.
+6. Update layout.
+7. Persist to Room.
+8. Queue cloud sync.
+
+एकै स्थानमा दुईवटा icon राख्न नदिने। Folder मा राख्दा user confirmation वा स्पष्ट drag target देखाउने।
+
+## **Module 04 – App Drawer**
+
+[Así es como he conseguido mejorar mi productividad gracias a este nuevo launcher minimalista para Android](https://images.openai.com/static-rsc-4/smbBWp3aOAxn1nPD-0yJ0XdBSGZyTv_tng9zi3ApkdZYpjz-Y1Dyd9qA4naverbLKnhCFWSi8PruuOZmZNcHsLh3eGxTBuWFomHgmdYNq95OT4_fV708Ke-gEUNn7Dt9htTRAyahPsjCkNQbr9th9HX5bQLHfL16E54FmV8IbIc?purpose=inline)
+
+[andro4all.com](https://andro4all.com/personalizacion/asi-es-como-he-conseguido-mejorar-mi-productividad-gracias-a-este-nuevo-launcher-minimalista-para-android?utm_source=chatgpt.com)
+
+Features:
+
+- Full app list.
+- Search field.
+- Alphabetical index.
+- Categories.
+- Favorites.
+- Recently used.
+- Hidden applications.
+- Work profile section.
+- App details shortcut.
+
+### **Search algorithm**
+
+प्राथमिकता:
+
+1. Exact application name.
+2. Prefix match.
+3. Word match.
+4. Fuzzy match.
+
+Search स्थानीय रूपमा गर्नुपर्छ। प्रत्येक अक्षर टाइप गर्दा server request पठाउनु हुँदैन।
+
+## **Module 05 – Gesture Engine**
+
+Gestures configurable हुनुपर्छ।
+
+| Gesture          | Default action              |
+| ---------------- | --------------------------- |
+| Swipe up         | App Drawer                  |
+| Swipe down       | Notification shade shortcut |
+| Double tap       | Screen action               |
+| Long press       | Edit Home                   |
+| Pinch            | Home customization          |
+| Horizontal swipe | Home pages                  |
+| Two-finger swipe | Optional quick action       |
+
+ध्यान दिनुपर्ने कुरा: notification shade खोल्ने gesture Android/OEM restrictions अनुसार काम गर्न सक्छ। अन्य system gesture override गर्ने ग्यारेन्टी हुँदैन।
+
+## **Module 06 – Dashboard Engine**
+
+यसले तपाईंले पठाउनुभएको दुवै डिजाइनलाई एउटै system मा समेट्नेछ।
+
+### **Obsidian Dashboard**
+
+- Greeting.
+- Clock.
+- Temperature.
+- Smart-home cards (Phase 2).
+- Lights.
+- Music.
+- Security.
+- Bottom navigation.
+
+### **Soft Light Dashboard**
+
+- Clock.
+- Weather.
+- Quick actions.
+- Countdown.
+- Music.
+- Time progress.
+- Water intake.
+
+### **Dashboard editor**
+
+User ले:
+
+- Add card.
+- Remove card.
+- Reorder card.
+- Resize card.
+- Hide card.
+- Change card configuration.
+
+गर्न पाउनेछ।
+
+## **Module 07 – Theme Engine**
+
+### **Theme modes**
+
+- Obsidian Dark.
+- Soft Light.
+- Follow System.
+- Custom Accent (future extension).
+
+### **Theme architecture**
+
+```
+ThemeManager
+    |
+    +-- ThemePreferences
+    |
+    +-- ColorTokens
+    |
+    +-- Typography
+    |
+    +-- ShapeTokens
+    |
+    +-- ShadowTokens
+    |
+    +-- ComponentStyles
+```
+
+हरेक component theme-aware हुनुपर्छ। एउटै UI को दुईवटा अलग codebase बनाउनु हुँदैन।
+
+## **Module 08 – Productivity Engine**
+
+यसमा clock, weather, countdown, calendar, timer, water intake र habit tracker हुनेछन्।
+
+प्रत्येक feature का लागि छुट्टाछुट्टै Repository र ViewModel राख्ने।
+
+| Feature   | Data storage               |
+| --------- | -------------------------- |
+| Clock     | System time                |
+| Weather   | Cache + API                |
+| Countdown | Room + cloud               |
+| Water     | Room + cloud               |
+| Habits    | Room + cloud               |
+| Calendar  | Android Calendar Provider  |
+| Timer     | Local state + notification |
+
+## **Module 09 – Music & Media Engine**
+
+- Active media session discovery.
+- Play/pause.
+- Next/previous.
+- Track information.
+- Artwork.
+- Playback progress.
+- Selected player app shortcut.
+
+Media session उपलब्ध नभए खाली अवस्था देखाउने।
+
+## **Module 10 – Android Widget Host**
+
+यो विशेष रूपमा महत्त्वपूर्ण छ।
+
+दुई प्रकारका widget implementation हुन्छन्:
+
+1. NEO ले आफ्नै widgets publish गर्ने।
+2. NEO Launcher ले अन्य apps का Android widgets host गर्ने।
+
+दुवैलाई एउटै कुरा सम्झनु हुँदैन।
+
+### **Native widget hosting**
+
+- `AppWidgetHost`
+- `AppWidgetManager`
+- `AppWidgetHostView`
+- Widget configuration Activity.
+- Widget ID persistence.
+- Resize support.
+- Widget restore.
+
+यसबाट third-party apps का compatible widgets पनि NEO Home Screen मा राख्न सकिन्छ।
+
+Android AppWidget architecture ले widget provider र widget host बीचको सम्बन्ध परिभाषित गर्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+## **Module 11 – Cloud & Account Engine**
+
+Release 1 – Critical
+
+Cloud storage तपाईंको final decision अनुसार सुरुदेखि architecture मा समावेश हुन्छ।
+
+Features:
+
+- Sign up.
+- Login.
+- Google Sign-In.
+- Password reset.
+- Session management.
+- Cloud backup.
+- Multi-device sync.
+- Conflict resolution.
+- Account deletion.
+- Logout.
+- Offline queue.
+
+### **Recommended backend**
+
+[Supabase Changelog & Updates](https://images.openai.com/static-rsc-4/gzHk68nunUgTpB5V9uzzrROkzhKN3xN84acNX7uPYML5ySJ7gKZPbWZu80pTH3KHAQ_rVBxLtqt6BU80uFqrGMJKLF8EerVo0FDE10bT7aUNPYAq63XaVUBFRE7QsK5xGKtMunxV9sXZl8i_twsx17GEO3VScOgxN8CUIZn2lGQ?purpose=inline)
+
+**Supabase**
+
+Authentication • PostgreSQL • Realtime • Storage
+
+[Official website](https://supabase.com/?utm_source=chatgpt.com)
+
+Cloud architecture:
+
+```
+NEO Android Launcher
+        |
+        v
+Repository Layer
+        |
+        +------ Room Database
+        |
+        +------ Sync Queue
+        |
+        v
+Supabase API
+        |
+        +------ Authentication
+        |
+        +------ PostgreSQL
+        |
+        +------ Realtime
+        |
+        +------ Storage
+```
+
+Cloud backend अनुपलब्ध हुँदा पनि launcher र local dashboard चलिरहनुपर्छ।
+
+## **Module 12 – Notification Engine**
+
+- App notifications.
+- Reminder notifications.
+- Countdown reminders.
+- Water reminders.
+- Sync error notifications.
+- Smart-home alerts (Phase 2).
+
+Notification permission deny हुँदा पनि मुख्य launcher functionalities चल्नुपर्छ।
+
+## **Module 13 – Settings & Personalization**
+
+Settings categories:
+
+1. Appearance.
+2. Home screen.
+3. App drawer.
+4. Gestures.
+5. Icons.
+6. Widgets.
+7. Dashboard.
+8. Notifications.
+9. Cloud account.
+10. Backup and restore.
+11. Privacy.
+12. About.
+
+## **Module 14 – Smart Home Integration**
+
+Release 2
+
+Phase 2 मा सुरु हुने भए पनि domain interfaces सुरुदेखि परिभाषित गर्ने।
+
+- Lights.
+- AC.
+- Sensors.
+- Security.
+- Cameras.
+- Scenes.
+- Room management.
+- Device status.
+
+UI मा real device control उपलब्ध नभएसम्म sample state लाई वास्तविक device data भनेर नदेखाउने।
+
+# **4. Database schema – complete specification**
+
+NEO Launcher को database दुईवटा तहमा विभाजित हुनेछ।
+
+- Local database: Room / SQLite.
+- Cloud database: PostgreSQL / Supabase.
+
+## **4.1 Local database tables**
+
+| Table             | Primary key  | Purpose                 |
+| ----------------- | ------------ | ----------------------- |
+| user_profile      | user_id      | User information        |
+| launcher_settings | id           | Launcher preferences    |
+| home_pages        | page_id      | Home pages              |
+| home_items        | item_id      | App/icon placement      |
+| app_favorites     | id           | Favorite apps           |
+| app_hidden        | package_name | Hidden apps             |
+| app_folders       | folder_id    | Folder details          |
+| folder_items      | id           | Folder contents         |
+| dashboard_widgets | widget_id    | Dashboard layout        |
+| countdown_events  | event_id     | Events                  |
+| water_entries     | entry_id     | Water records           |
+| habits            | habit_id     | Habit definitions       |
+| habit_logs        | log_id       | Habit records           |
+| theme_settings    | id           | Theme preferences       |
+| sync_queue        | operation_id | Pending sync operations |
+| sync_metadata     | entity_id    | Sync version and status |
+
+### **Important fields**
+
+**home_items**
+
+```
+item_id           UUID
+user_id           UUID
+page_id           UUID
+package_name      TEXT
+activity_name     TEXT
+item_type         TEXT
+grid_x            INTEGER
+grid_y            INTEGER
+span_x            INTEGER
+span_y            INTEGER
+folder_id         UUID NULL
+sort_order        INTEGER
+updated_at        TIMESTAMP
+```
+
+**dashboard_widgets**
+
+```
+widget_id         UUID
+user_id           UUID
+widget_type       TEXT
+position          INTEGER
+width             INTEGER
+height            INTEGER
+enabled           BOOLEAN
+configuration     JSON
+updated_at        TIMESTAMP
+```
+
+**sync_queue**
+
+```
+operation_id      UUID
+entity_type       TEXT
+entity_id         UUID
+operation         TEXT
+payload           JSON
+created_at        TIMESTAMP
+retry_count       INTEGER
+status            TEXT
+```
+
+## **4.2 Cloud database schema**
+
+PostgreSQL tables:
+
+```
+profiles
+devices
+launcher_settings
+home_pages
+home_items
+app_favorites
+app_hidden
+app_folders
+folder_items
+dashboard_widgets
+countdown_events
+water_entries
+habits
+habit_logs
+user_themes
+sync_devices
+sync_changes
+```
+
+यहाँ `devices` भन्नाले login भएका user का mobile devices हुन्। Smart-home hardware devices चाहिँ Phase 2 को अलग domain tables मा राख्ने।
+
+### **Common cloud columns**
+
+```
+id UUID PRIMARY KEY,
+user_id UUID NOT NULL REFERENCES auth.users(id),
+created_at TIMESTAMPTZ DEFAULT now(),
+updated_at TIMESTAMPTZ DEFAULT now(),
+deleted_at TIMESTAMPTZ,
+version BIGINT DEFAULT 1
+```
+
+`deleted_at` soft-delete र multi-device synchronization का लागि उपयोगी हुन्छ।
+
+### **Security rules**
+
+- प्रत्येक user ले आफ्नै data मात्र access गर्न पाउने।
+- PostgreSQL RLS enable गर्ने।
+- User ID JWT बाट verify गर्ने।
+- Service-role key APK मा कहिल्यै नराख्ने।
+- Database migration version-control गर्ने।
+- User deletion मा associated cloud data पनि हटाउने।
+
+# **5. Cloud synchronization logic**
+
+Cloud storage रोजिएकोले यो अत्यन्तै महत्त्वपूर्ण हुन्छ।
+
+### **Example: User changes app icon position**
+
+1. Drag icon to new position.
+2. Update local Room database immediately.
+3. Create sync_queue operation.
+4. Check network and authentication.
+5. Send update to Supabase.
+6. Server validates ownership and version.
+7. Update sync status to completed.
+
+### **Conflict resolution**
+
+उदाहरण:
+
+- Phone A: Icon position = 2.
+- Phone B: Icon position = 5.
+- Both update offline.
+- Both reconnect.
+
+Policy:
+
+- Use per-record version and server timestamp.
+- For ordinary preferences, use documented last-write-wins policy.
+- For page/layout changes, use entity-level updates and stable IDs.
+- Never overwrite unrelated records just because another device synced later.
+- Provide reset/restore option.
+
+### **Sync states**
+
+| State    | Meaning               |
+| -------- | --------------------- |
+| Synced   | Cloud and local match |
+| Pending  | Waiting for upload    |
+| Syncing  | Request in progress   |
+| Conflict | Needs reconciliation  |
+| Failed   | Retry available       |
+| Offline  | Local-only changes    |
+
+# **6. API contracts – backend engineering**
+
+NEO Launcher को प्रत्येक module ले direct API calls गर्नु हुँदैन। सबै network operations Repository Layer बाट हुनुपर्छ।
+
+## **6.1 API architecture**
+
+```
+Compose Screen
+     |
+     v
+ViewModel
+     |
+     v
+Use Case
+     |
+     v
+Repository Interface
+     |
+     +------ Local Data Source
+     |
+     +------ Remote Data Source
+                    |
+                    v
+               Supabase
+```
+
+## **6.2 Authentication API**
+
+| Operation       | API                             |
+| --------------- | ------------------------------- |
+| Register        | Supabase Auth Sign Up           |
+| Login           | Supabase Auth Sign In           |
+| Google login    | OAuth / ID token flow           |
+| Logout          | Auth Sign Out                   |
+| Reset password  | Password recovery               |
+| Refresh session | Auth token refresh              |
+| Delete account  | Authenticated deletion workflow |
+
+Login response को domain model:
+
+```
+{
+  "user_id": "uuid",
+  "email": "user@example.com",
+  "access_token": "secure-session-token",
+  "refresh_token": "secure-refresh-token",
+  "expires_at": 0
+}
+```
+
+यो illustrative contract हो। वास्तविक token values runtime बाट आउँछन् र logs वा सामान्य database मा राखिँदैनन्।
+
+## **6.3 Launcher Sync API**
+
+प्रस्तावित API endpoints:
+
+| Method | Endpoint                     | Purpose          |
+| ------ | ---------------------------- | ---------------- |
+| GET    | `/rest/v1/profiles`          | User profile     |
+| GET    | `/rest/v1/launcher_settings` | Settings         |
+| POST   | `/rest/v1/home_pages`        | Create page      |
+| PATCH  | `/rest/v1/home_items`        | Update layout    |
+| GET    | `/rest/v1/dashboard_widgets` | Fetch widgets    |
+| POST   | `/rest/v1/sync_changes`      | Submit changes   |
+| GET    | `/rest/v1/sync_changes`      | Retrieve changes |
+| DELETE | `/rest/v1/home_items`        | Delete item      |
+
+Supabase PostgREST मा यी operations authenticated user र RLS policies अनुसार execute हुनेछन्।
+
+## **6.4 Recommended sync contract**
+
+एकै पटक धेरै changes पठाउन custom sync RPC बनाउने।
+
+**Request:**
+
+```
+{
+  "device_id": "device-uuid",
+  "client_cursor": 120,
+  "changes": [
+    {
+      "operation_id": "operation-uuid",
+      "entity_type": "home_item",
+      "entity_id": "item-uuid",
+      "operation": "upsert",
+      "base_version": 3,
+      "payload": {
+        "grid_x": 2,
+        "grid_y": 1
+      }
+    }
+  ]
+}
+```
+
+**Response:**
+
+```
+{
+  "success": true,
+  "server_cursor": 125,
+  "results": [
+    {
+      "operation_id": "operation-uuid",
+      "status": "accepted",
+      "new_version": 4
+    }
+  ]
+}
+```
+
+यो application-level API contract हो, अहिले नै existing deployed API होइन।
+
+### **Required backend operations**
+
+1. `register_device`
+2. `apply_sync_batch`
+3. `pull_sync_changes`
+4. `resolve_sync_conflict`
+5. `restore_user_backup`
+6. `delete_user_data`
+
+### **API engineering requirements**
+
+- Idempotency: एउटै operation दोहोरिए पनि duplicate data नबन्ने।
+- Pagination: ठूलो app data एकैपटक डाउनलोड नगर्ने।
+- Retry: exponential backoff.
+- Timeout: bounded network request.
+- Validation: request schema verify गर्ने।
+- RLS: user ownership अनिवार्य।
+- Realtime: केवल आवश्यक data channels subscribe गर्ने।
+- Logging: secrets र private user data हटाउने।
+
+## **6.5 Cloud backup strategy**
+
+तीनवटा विकल्प अलग-अलग बुझ्नुपर्छ:
+
+| Mechanism           | Purpose                           |
+| ------------------- | --------------------------------- |
+| Room                | तत्काल local data                 |
+| Supabase Sync       | User account मा multi-device data |
+| Android Auto Backup | Android system-managed backup     |
+
+NEO को मुख्य cloud synchronization Supabase हुनेछ। Android Auto Backup लाई अतिरिक्त recovery mechanism का रूपमा प्रयोग गर्न सकिन्छ; यी दुईको व्यवहार र backup rules अलग हुन्छन्।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+# **7. Navigation architecture**
+
+NEO Launcher मा दुईवटा navigation system हुनेछ।
+
+1. Android launcher navigation.
+2. NEO application navigation.
+
+## **7.1 Launcher navigation**
+
+**Home Screen**
+
+**App Drawer**
+
+All applications
+
+**Search**
+
+Apps and shortcuts
+
+**Folder**
+
+Grouped applications
+
+**Edit Mode**
+
+Layout and customization
+
+**Launcher Settings**
+
+## **7.2 Main application navigation**
+
+Bottom navigation:
+
+| Navigation | Screen               |
+| ---------- | -------------------- |
+| Home       | Dashboard            |
+| Apps       | App Drawer           |
+| Discover   | Search and shortcuts |
+| Widgets    | Widget management    |
+| Settings   | Configuration        |
+
+Launcher को मुख्य Home Screen मा bottom navigation अनिवार्य रूपमा देखाउनुपर्दैन। यो launcher design र dashboard experience अनुसार configurable हुनेछ।
+
+## **7.3 Settings navigation tree**
+
+```
+Settings
+│
+├── Appearance
+│   ├── Theme
+│   ├── Accent Color
+│   ├── Typography
+│   ├── Icon Style
+│   └── Animations
+│
+├── Home Screen
+│   ├── Grid
+│   ├── Dock
+│   ├── Pages
+│   ├── Wallpaper
+│   └── Gestures
+│
+├── App Drawer
+│   ├── Sorting
+│   ├── Categories
+│   ├── Hidden Apps
+│   └── Search
+│
+├── Dashboard
+│   ├── Clock
+│   ├── Weather
+│   ├── Countdown
+│   ├── Water
+│   └── Music
+│
+├── Widgets
+│   ├── Add Widget
+│   ├── Resize
+│   └── Configure
+│
+├── Account
+│   ├── Login
+│   ├── Sync
+│   ├── Devices
+│   └── Delete Account
+│
+├── Privacy & Security
+│
+└── About
+```
+
+# **8. Screen states – every screen must be production-ready**
+
+हरेक screen मा केवल एउटा successful UI मात्र पर्याप्त हुँदैन।
+
+हरेक feature ले सबै relevant states implement गर्नुपर्छ।
+
+## **8.1 Universal state model**
+
+```
+sealed interface UiState<out T> {
+    data object Loading : UiState<Nothing>
+
+    data class Content<T>(
+        val data: T
+    ) : UiState<T>
+
+    data object Empty : UiState<Nothing>
+
+    data object Offline : UiState<Nothing>
+
+    data class Error(
+        val message: String,
+        val retryable: Boolean
+    ) : UiState<Nothing>
+}
+```
+
+यो आधारभूत उदाहरण हो। PermissionRequired, StaleData र SyncConflict जस्ता feature-specific states पनि आवश्यकताअनुसार थप्ने।
+
+## **8.2 Launcher states**
+
+| State                         | Expected behavior          |
+| ----------------------------- | -------------------------- |
+| First launch                  | Onboarding                 |
+| Default launcher not selected | Set as default prompt      |
+| Loading apps                  | Show existing home content |
+| App list empty                | Explain unavailable apps   |
+| App uninstalled               | Remove stale shortcut      |
+| Profile locked                | Hide protected apps        |
+| Launcher restored             | Reload saved layout        |
+| System low memory             | Release unnecessary caches |
+
+## **8.3 Dashboard states**
+
+| Feature   | States                                |
+| --------- | ------------------------------------- |
+| Weather   | Loading, fresh, stale, offline, error |
+| Clock     | Active, lifecycle paused              |
+| Countdown | Upcoming, today, past                 |
+| Water     | Empty, progress, goal reached         |
+| Music     | Playing, paused, unavailable          |
+| Calendar  | Permission needed, empty, events      |
+| Theme     | Dark, light, system                   |
+| Widgets   | Available, loading, unavailable       |
+
+## **8.4 Cloud states**
+
+| State              | User experience             |
+| ------------------ | --------------------------- |
+| Not logged in      | Local mode                  |
+| Authenticating     | Loading                     |
+| Authenticated      | Cloud enabled               |
+| Syncing            | Sync indicator              |
+| Offline            | Local changes saved         |
+| Conflict           | Resolution required         |
+| Token expired      | Reauthentication            |
+| Server unavailable | Retry later                 |
+| Account deleted    | Clear local account session |
+
+## **8.5 Smart-home states – Phase 2**
+
+| State                  | UI                       |
+| ---------------------- | ------------------------ |
+| Device connected       | Actual state             |
+| Command pending        | Pending animation        |
+| Command confirmed      | Updated state            |
+| Device offline         | Offline                  |
+| Command failed         | Error                    |
+| Provider disconnected  | Reconnect                |
+| State stale            | Last updated time        |
+| Unsupported capability | Hide unsupported control |
+
+# **9. Launcher-specific Android compatibility**
+
+Full launcher बन्ने निर्णयले केही थप काम अनिवार्य बनाउँछ।
+
+## **9.1 Android 8–10**
+
+- Home intent handling.
+- Launcher app discovery.
+- Home screen and app drawer.
+- Basic widget hosting.
+- Legacy system home selection flow.
+
+## **9.2 Android 11–14**
+
+- Package visibility filtering.
+- Runtime notification permission on API 33+.
+- Background execution restrictions.
+- Updated widget behavior.
+- Work profile compatibility.
+
+## **9.3 Android 15+**
+
+- Private Space support where implemented.
+- Hidden profile handling.
+- Updated system behavior.
+- Launcher role verification.
+- Additional privacy restrictions.
+
+Android 15 मा private-space apps देखाउन default launcher role र `ACCESS_HIDDEN_PROFILES` जस्ता requirements लागू हुन्छन्। यस्तो feature implement गर्ने हो भने छुट्टै locked container, visibility र authentication-related behavior चाहिन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+## **9.4 Android version compatibility matrix**
+
+| Feature                         | API 26           | API 30 | API 33 | API 35+                                  |
+| ------------------------------- | ---------------- | ------ | ------ | ---------------------------------------- |
+| Core launcher                   | Yes              | Yes    | Yes    | Yes                                      |
+| App discovery                   | Yes              | Yes    | Yes    | Yes                                      |
+| Package visibility rules        | No new filtering | Yes    | Yes    | Yes                                      |
+| Notification runtime permission | No               | No     | Yes    | Yes                                      |
+| Private Space support           | No               | No     | No     | Supported with additional implementation |
+| Compose dashboard               | Yes              | Yes    | Yes    | Yes                                      |
+| Cloud sync                      | Yes              | Yes    | Yes    | Yes                                      |
+
+यसलाई वास्तविक device testing ले verify गर्नुपर्छ। API level मात्र मिलेको आधारमा सबै OEM launcher behavior समान हुन्छ भन्ने होइन।
+
+# **10. Source code repository structure**
+
+NEO Launcher को final repository यसरी व्यवस्थित गर्ने।
+
+```
+neo-launcher/
+│
+├── app/
+│   ├── MainApplication.kt
+│   ├── MainActivity.kt
+│   └── navigation/
+│
+├── launcher-core/
+│   ├── home/
+│   ├── apps/
+│   ├── drawer/
+│   ├── gestures/
+│   ├── folders/
+│   └── shortcuts/
+│
+├── dashboard/
+│   ├── home/
+│   ├── clock/
+│   ├── weather/
+│   ├── countdown/
+│   ├── water/
+│   └── media/
+│
+├── design-system/
+│   ├── components/
+│   ├── tokens/
+│   ├── themes/
+│   ├── shadows/
+│   └── typography/
+│
+├── personalization/
+│   ├── wallpaper/
+│   ├── icons/
+│   ├── layouts/
+│   └── widgets/
+│
+├── cloud/
+│   ├── auth/
+│   ├── sync/
+│   ├── backup/
+│   └── repository/
+│
+├── data/
+│   ├── local/
+│   ├── remote/
+│   ├── database/
+│   └── datastore/
+│
+├── system/
+│   ├── permissions/
+│   ├── package-manager/
+│   ├── launcher-role/
+│   ├── notifications/
+│   └── media/
+│
+├── integrations/
+│   ├── weather/
+│   └── smarthome/
+│
+├── widgets/
+│   ├── host/
+│   ├── providers/
+│   └── configuration/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── ui/
+│
+├── backend/
+│   ├── migrations/
+│   ├── policies/
+│   ├── functions/
+│   └── seed/
+│
+├── docs/
+│   ├── architecture/
+│   ├── api/
+│   ├── database/
+│   └── release/
+│
+└── gradle/
+```
+
+**Important:** Smart Home code अहिले नै interface र domain model का रूपमा तयार गर्न सकिन्छ। यसको वास्तविक provider implementation Release 2 मा राख्ने।
+
+# **11. Engineering acceptance criteria**
+
+प्रत्येक module को Definition of Done पहिले नै तोक्नुपर्छ।
+
+## **11.1 Module acceptance checklist**
+
+**Engineering readiness tracker**
+
+0/35 completed
+
+**Launcher Core**
+
+Default Home role request
+
+Home screen and dock
+
+App launch and shortcut
+
+Home page management
+
+Restore after reboot
+
+**App Discovery**
+
+Discover installed apps
+
+App icon and label loading
+
+Search and sorting
+
+Install/uninstall updates
+
+Profile handling
+
+**Home Screen**
+
+Drag and drop
+
+Folder create and edit
+
+Grid customization
+
+Wallpaper
+
+Layout persistence
+
+**Dashboard**
+
+Clock and weather
+
+Countdown and water
+
+Calendar and music
+
+Dashboard editor
+
+Both themes
+
+**Cloud**
+
+Registration and login
+
+Google authentication
+
+Secure token management
+
+Offline sync queue
+
+Conflict resolution and restore
+
+**Widgets**
+
+Own widget providers
+
+Third-party widget hosting
+
+Resize and configure
+
+Deep linking
+
+Widget restoration
+
+**Quality and Security**
+
+Automated tests
+
+Permission handling
+
+RLS verification
+
+Accessibility
+
+Low-memory and battery tests
+
+Reset checklist
+
+## **11.2 Production release gates**
+
+यी सबै पास नभएसम्म Production Ready भन्न मिल्दैन।
+
+| Test                    | Required result |
+| ----------------------- | --------------- |
+| Default launcher        | Pass            |
+| App launching           | Pass            |
+| Home layout persistence | Pass            |
+| Cloud sync              | Pass            |
+| Offline operation       | Pass            |
+| Database migration      | Pass            |
+| Security review         | Pass            |
+| Permission review       | Pass            |
+| Accessibility           | Pass            |
+| Low-memory testing      | Pass            |
+| Crash/ANR testing       | Pass            |
+| Release signing         | Pass            |
+
+# **12. Development execution sequence**
+
+अब वास्तविक implementation को क्रम यसरी राख्नेछौँ।
+
+# **NEO Launcher Development Roadmap**
+
+Estimated 14–20 weeks for a small experienced team, subject to existing launcher code reuse and testing.
+
+1. **Stage 1 – Repository and technical audit**
+   - Audit Lawnchair upstream.
+   - Verify license and dependencies.
+   - Select fork baseline.
+   - Define package and module boundaries.
+   - Establish build and CI.
+
+   Foundation gate
+2. **Stage 2 – Launcher Core**
+   - Home activity.
+   - Launcher role.
+   - App discovery.
+   - App drawer.
+   - App launch.
+   - Folders and dock.
+3. **Stage 3 – Design System**
+   - Obsidian Dark.
+   - Soft Light.
+   - Reusable neumorphic components.
+   - Animations.
+   - Responsive layouts.
+4. **Stage 4 – Dashboard**
+   - Clock.
+   - Weather.
+   - Countdown.
+   - Water.
+   - Music.
+   - Calendar.
+   - Quick tools.
+5. **Stage 5 – Cloud Backend**
+   - Supabase setup.
+   - Database migrations.
+   - Auth.
+   - RLS.
+   - Sync engine.
+   - Backup and restore.
+6. **Stage 6 – Widgets and Personalization**
+   - Widget host.
+   - Custom widgets.
+   - Dashboard editor.
+   - Wallpaper.
+   - Gestures.
+   - Icon customization.
+7. **Stage 7 – QA and Optimization**
+   - Android 8–current testing.
+   - OEM launcher compatibility.
+   - Security.
+   - Accessibility.
+   - Battery.
+   - Memory.
+8. **Stage 8 – Release 1**
+   - Signed APK.
+   - AAB.
+   - Play Store compliance.
+   - Internal testing.
+   - Production rollout.
+9. **Stage 9 – Release 2: Smart Home**
+   - Home Assistant adapter.
+   - Device discovery.
+   - Lights.
+   - AC.
+   - Scenes.
+   - Security integrations.
+
+# **13. Critical risks and prevention**
+
+| Risk                       | Prevention                                              |
+| -------------------------- | ------------------------------------------------------- |
+| Launcher crash             | Isolate launcher core from optional features            |
+| App discovery restrictions | Correct package visibility and LauncherApps integration |
+| Cloud sync conflict        | Versioning and idempotent operations                    |
+| Battery drain              | Event-driven updates, limited WorkManager jobs          |
+| Memory pressure            | Icon caching, bitmap downsampling, bounded caches       |
+| Android OEM differences    | Test multiple real devices                              |
+| Widget incompatibility     | Use native AppWidgetHost                                |
+| Account compromise         | Secure token storage and RLS                            |
+| Upstream fork divergence   | Documented upstream merge strategy                      |
+| Play Store rejection       | Permission and package visibility policy review         |
+
+# **14. Final production definition**
+
+NEO Launcher सफल भएको मान्नका लागि निम्न कुरा वास्तविक रूपमा काम गरेको हुनुपर्छ:
+
+- NEO Android को default launcher बन्न सक्छ।
+- Installed applications स्वतः देखिन्छन्।
+- Apps launch, search र organize गर्न सकिन्छ।
+- Home Screen drag-and-drop काम गर्छ।
+- Folders र dock पूर्ण रूपमा काम गर्छन्।
+- Obsidian र Soft Light theme पूर्ण रूपमा काम गर्छन्।
+- Dashboard का सबै घोषित features functional छन्।
+- Third-party Android widgets राख्न सकिन्छ।
+- Cloud account र authentication काम गर्छ।
+- Local र cloud data synchronization काम गर्छ।
+- Offline हुँदा local functionality चल्छ।
+- Restart पछि settings र layout सुरक्षित रहन्छन्।
+- Data export, restore र account deletion काम गर्छ।
+- Security र accessibility परीक्षण पास हुन्छ।
+- Signed APK र AAB उपलब्ध हुन्छन्।
+
+**Smart Home Release 2 को scope हो। त्यसलाई अहिले architecture मा तयार राख्ने तर Release 1 को completion मापदण्डमा वास्तविक smart-device control समावेश नगर्ने।**
+
+# **15. Final engineering decisions – locked specification**
+
+# **NEO Launcher**
+
+Specification v1.0
+
+# **01**
+
+**Full Launcher**
+
+Default Android Home
+
+# **02**
+
+**Dual Theme**
+
+Dark + Light
+
+# **03**
+
+**Cloud + Local**
+
+Supabase + Room
+
+# **04**
+
+**Android 8+**
+
+Minimum API 26
+
+**Release strategy**
+
+- Release 1: Complete Launcher + Dashboard + Cloud.
+- Release 2: Smart Home.
+- Future: Advanced automation and additional integrations.
+
+**Architecture:** Kotlin + Compose + Android Launcher APIs + Room + Supabase.
+
+## **16. Next implementation milestone**
+
+अब यो specification पछि अर्को काम design वा planning मात्र होइन, वास्तविक source-code development हो।
+
+मेरो सुझावमा पहिलो coding milestone यस्तो हुनुपर्छ:
+
+**NEO Launcher – Foundation Build**
+
+1. Lawnchair source audit र approved fork.
+2. Project rebranding to NEO Launcher.
+3. Gradle and dependency configuration.
+4. Launcher Core module.
+5. Default Home registration.
+6. App discovery and App Drawer.
+7. Basic Obsidian and Soft Light theme.
+8. Initial Room database.
+9. Buildable debug APK.
+10. Physical Android device testing.
+
+पहिलो milestone मा Cloud, Smart Home र सबै dashboard सुविधाहरू एकैचोटि जोड्ने होइन। पहिले एउटा वास्तविक Android launcher install गरेर Default Home बनाउन सकिने र अन्य apps खोल्न सकिने प्रमाणित build निकाल्ने।
+
+त्यसपछि बाँकी modules क्रमशः जोड्ने।
+
+**यही approach ले NEO Launcher लाई screenshot जस्तो देखिने demo बाट वास्तविक, maintainable र production-grade Android product मा रूपान्तरण गर्छ।**

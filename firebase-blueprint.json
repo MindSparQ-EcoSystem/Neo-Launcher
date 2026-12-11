@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, dual-theme preferences, clock/weather config, water goals, and dashboard layout.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Optional display name for greeting." },
+        "themeMode": { "type": "string", "enum": ["OBSIDIAN_DARK", "SOFT_LIGHT", "AUTO_SCHEDULE", "SYSTEM"] },
+        "dayStartHour": { "type": "integer", "description": "Hour (0-23) when NEO Day begins in AUTO_SCHEDULE mode." },
+        "nightStartHour": { "type": "integer", "description": "Hour (0-23) when NEO Night begins in AUTO_SCHEDULE mode." },
+        "clock24h": { "type": "boolean" },
+        "showSeconds": { "type": "boolean" },
+        "analogClock": { "type": "boolean" },
+        "weatherCity": { "type": "string" },
+        "weatherCelsius": { "type": "boolean" },
+        "waterGoalMl": { "type": "integer" },
+        "waterServingMl": { "type": "integer" },
+        "gridColumns": { "type": "integer" },
+        "showDock": { "type": "boolean" },
+        "enabledCards": { "type": "array", "description": "Ordered list of enabled dashboard widget card keys." },
+        "onboardingComplete": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "themeMode", "waterGoalMl", "waterServingMl", "createdAt", "updatedAt"]
+    },
+    "CountdownEvent": {
+      "title": "CountdownEvent",
+      "description": "Personal countdown event synced across devices.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["BIRTHDAY", "ANNIVERSARY", "EXAM", "WORK", "CUSTOM"] },
+        "targetEpochMillis": { "type": "integer" },
+        "allDay": { "type": "boolean" },
+        "repeatYearly": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "targetEpochMillis", "allDay", "repeatYearly", "createdAt", "updatedAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Daily hydration progress keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "consumedMl": { "type": "integer" },
+        "goalMl": { "type": "integer" },
+        "glassesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "consumedMl", "goalMl", "glassesCount", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Personal productivity habit with streak tracking.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "iconName": { "type": "string" },
+        "streakCount": { "type": "integer" },
+        "lastCompletedDate": { "type": "string" },
+        "targetDaysPerWeek": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "iconName", "streakCount", "lastCompletedDate", "targetDaysPerWeek", "createdAt", "updatedAt"]
+    },
+    "AiMemory": {
+      "title": "AiMemory",
+      "description": "User-approved AI preference memory entry.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string" },
+        "value": { "type": "string" },
+        "source": { "type": "string", "enum": ["USER_CONFIRMED", "MANUAL"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "value", "source", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Multi-turn Gemini AI conversation message.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["USER", "MODEL", "TOOL"] },
+        "content": { "type": "string" },
+        "modelTag": { "type": "string" },
+        "toolSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "createdAt"]
+    },
+    "HomeShortcut": {
+      "title": "HomeShortcut",
+      "description": "Pinned app shortcut or folder on the launcher home screen or dock.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "packageName": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["APP", "FOLDER"] },
+        "folderApps": { "type": "array" },
+        "inDock": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "packageName", "itemType", "inDock", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "AutomationRule": {
+      "title": "AutomationRule",
+      "description": "User-configured launcher automation rule.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "triggerType": { "type": "string", "enum": ["TIME_SCHEDULE", "BATTERY_LOW", "SUNRISE_SUNSET", "MANUAL_ROUTINE"] },
+        "triggerValue": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["SET_THEME", "WATER_REMINDER", "OPEN_APP", "FOCUS_MODE"] },
+        "actionValue": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "triggerType", "triggerValue", "actionType", "actionValue", "enabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User launcher settings, theme engine preferences, and dashboard layout."
+    },
+    "/users/{userId}/countdowns/{countdownId}": {
+      "schema": { "$ref": "#/entities/CountdownEvent" },
+      "description": "User countdown events."
+    },
+    "/users/{userId}/water_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Daily hydration progress logs."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "Personal habit tracking records."
+    },
+    "/users/{userId}/ai_memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/AiMemory" },
+      "description": "User-approved AI preference memories."
+    },
+    "/users/{userId}/ai_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Persistent multi-turn AI chat messages."
+    },
+    "/users/{userId}/home_shortcuts/{shortcutId}": {
+      "schema": { "$ref": "#/entities/HomeShortcut" },
+      "description": "Pinned home screen apps, dock icons, and folders."
+    },
+    "/users/{userId}/automations/{ruleId}": {
+      "schema": { "$ref": "#/entities/AutomationRule" },
+      "description": "User-defined automation routines."
+    }
+  }
+}
