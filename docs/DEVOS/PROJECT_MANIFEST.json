@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "organization": "MindSparQ-EcoSystem",
+  "repository": "Neo-Launcher",
+  "visibility": "PUBLIC",
+  "description": "AI-powered Android launcher and personal smart dashboard with Day/Night neumorphic themes, productivity tools, and cloud sync.",
+  "primary_language": "Kotlin",
+  "default_branch": "main",
+  "topics": [
+    "android",
+    "applications",
+    "kotlin",
+    "launcher"
+  ],
+  "status": "Initial integration; project audit pending",
+  "preserve_existing_architecture": true,
+  "audit_before_modification": true,
+  "no_secrets_in_git": true,
+  "production_deployment_requires_approval": true
+}
